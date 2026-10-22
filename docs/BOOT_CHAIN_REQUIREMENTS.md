@@ -1,72 +1,24 @@
-# Boot-chain requirements and reproducibility status
+# Boot-chain notes for v0.2.0
 
-This document corrects an earlier overstatement in the project README.
+Use [the Windows/Linux guide](ONE_SESSION_BOOTCHAIN_INSTALL.md) to install. These are technical notes, not an alternative flashing procedure.
 
-## What this repository provides
+## The pieces
 
-The repository provides three distinct pieces:
+- The pinned Kamakiri host transport loads the BROM stages into RAM for the maintenance session. These stages are not the persistent bootloader.
+- BOOT0 holds the preloader. This kit uses the preserved `20190926_195940` reference, SHA-256 `ab0869c0820131920bbbc9a4a74d754ac222e7ca232e76cc21a81b3fe4a70cd1`.
+- The compact Koboreru loader goes at the beginning of `tee1`, a separate user-area partition. It transfers control to Kaeru in `expdb`.
+- Kaeru supplies the Lidar-specific unlocked fastboot path. The only installer input is `lidar-kaeru-fastboot-rammap-fixed.bin`, SHA-256 `1ab8c5c02b1a0db732ad220243d9d20eca3540632784d815d5363e793aadbd73`.
 
-1. A pinned BROM transport which loads its stage-1 and stage-2 payloads for a
-   temporary maintenance session.
-2. A guarded writer for the Kaeru payload stored in the `expdb` range.
-3. The corresponding opaque Kaeru `expdb` binary used on the original research
-   unit, with an integrity hash.
+The TEE1 payload is 1,119,760 bytes; the partition is 5 MiB. The script pads only the last payload sector and leaves the rest alone. It also preserves bytes after Kaeru's payload in `expdb`.
 
-The BROM stages are used by `tools/flash_kaeru.py` through the pinned
-`third_party/kamakiri/modules/load_payload.py`; they are not expected to print
-their banners during a normal power-on boot.
+## Provenance and limits
 
-## What this repository does not provide
+The RAM-map-fixed binary is preserved from the working-fastboot snapshot. The available `source/lidar-board-kaeru-baseline.c` is historical baseline source, **not** a recipe that reproduces the fixed binary. The TEE1 loader is also a preserved binary. This release does not claim complete corresponding source or a reproducible build for either artifact.
 
-The original working-device fastboot snapshot shows stock TEE1 and stock TEE2,
-each with this SHA-256:
+The older `artifacts/lidar-kaeru-known-good.bin` remains in the repository for research reference. It is excluded from the release ZIP and cannot pass this installer's Kaeru hash check.
 
-```text
-d643f0531375da21897abf3841b163f2834815213a223627820eb93001c5a51f
-```
+The owner reported a completed Lidar installation reaching unlocked fastboot and reporting `kaeru v2.0.0-g8d24a1a-dirty` on 2026-10-22. The new unknown-BOOT0 override has offline fake-device tests, not a fresh hardware test. The Linux instructions have not had a fresh hardware test. Matching a product name alone does not prove compatibility with every revision.
 
-The baseline `expdb` Kaeru payload alone is still not evidence that another
-device has the matching boot-chain state or will reproduce the same fastboot
-behavior. A user can compare a TEE1 image extracted from their own backup with
-the included read-only helper:
+Unknown BOOT0 approval does not bypass structural, partition-layout, payload-integrity, or write-verification checks. It does authorize replacing the entire saved 4 MiB BOOT0, so don't assume an unfamiliar image contains no device-specific data.
 
-```text
-python tools/verify_tee1_reference.py path/to/their/tee1.bin
-```
-
-### Historical working-fastboot evidence
-
-A dated private snapshot of the original research unit records a later,
-different Kaeru artifact in the `expdb` role:
-
-```text
-lidar-kaeru-fastboot-rammap-fixed.bin
-SHA-256: 1ab8c5c02b1a0db732ad220243d9d20eca3540632784d815d5363e793aadbd73
-```
-
-That snapshot also records stock TEE1/TEE2. This public repository contains
-the earlier baseline artifact, not that later working-fastboot artifact. The
-historical hash is recorded for provenance only; it is not a compatibility
-guarantee or a substitute for reproducible source and target validation.
-
-Likewise, this project does not include a complete persistent operating-system
-installation. Any device-specific configuration—such as Wi-Fi credentials,
-player identity, paired Zigbee network state, and SSH host identity—must be
-created independently on each target.
-
-## Preflight requirement
-
-Before asserting that a target matches the research unit, preserve the target's
-own complete backup and compare its boot-chain components against known-good
-references from the same firmware family. A normal verified boot after writing
-`expdb` indicates only that the stock boot chain still owns the boot; it does
-not prove that the Kaeru component is active.
-
-Do not infer incompatibility solely from an MTK model string such as `MT8167B`
-versus a board/platform label used in older project notes. Establish compatibility
-from the partition layout, firmware revision, and observed behavior instead.
-
-## Status
-
-The public project is a research component, not a complete one-click unlock.
-It remains validated on one device only.
+[Earlier TEE1 research notes](TEE1_PREVIOUS_PLUS2_HISTORY.md) describe separate historical paths, including a snapshot that retained stock TEE1. They are not instructions for this paired-loader release.

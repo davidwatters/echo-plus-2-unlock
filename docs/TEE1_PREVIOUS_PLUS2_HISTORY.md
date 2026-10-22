@@ -1,5 +1,9 @@
 # Previous Echo Plus 2 TEE1 history — corrected from HP snapshot
 
+Historical notes only. For v0.2.0 use [the combined installer guide](ONE_SESSION_BOOTCHAIN_INSTALL.md).
+The new release includes the RAM-map-fixed binary; references below to its
+absence describe the earlier public kit, not v0.2.0.
+
 This is the evidence record for the first working Echo Plus 2 (Lidar) setup.
 It was corrected after locating the HP's 2026-09-28 working-fastboot snapshot.
 It describes preserved artifacts only; it is not a flashing procedure.
