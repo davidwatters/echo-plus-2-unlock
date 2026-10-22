@@ -1,4 +1,4 @@
-# Boot-chain notes for v0.2.0
+# Boot-chain notes for v0.2.1
 
 Use [the Windows/Linux guide](ONE_SESSION_BOOTCHAIN_INSTALL.md) to install. These are technical notes, not an alternative flashing procedure.
 

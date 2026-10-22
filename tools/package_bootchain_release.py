@@ -17,7 +17,7 @@ PROJECT_FILES = (
     'README.md', 'THIRD_PARTY_NOTICES.md',
     'requirements-windows.txt', 'requirements-linux.txt',
     'docs/ONE_SESSION_BOOTCHAIN_INSTALL.md', 'docs/BOOT_CHAIN_REQUIREMENTS.md',
-    'docs/TEE1_PREVIOUS_PLUS2_HISTORY.md', 'docs/RELEASE_v0.2.0.md',
+    'docs/TEE1_PREVIOUS_PLUS2_HISTORY.md', 'docs/RELEASE_v0.2.1.md',
     'source/lidar-board-kaeru-baseline.c',
     'tools/install_lidar_bootchain.py', 'tools/test_install_lidar_bootchain.py',
     'tools/package_bootchain_release.py',

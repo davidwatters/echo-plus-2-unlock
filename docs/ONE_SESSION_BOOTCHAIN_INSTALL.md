@@ -1,6 +1,6 @@
 # Install the Lidar boot chain
 
-Download **echo-plus-2-bootchain-v0.2.0.zip** from [the release page](https://github.com/davidwatters/echo-plus-2-unlock/releases/tag/v0.2.0) and extract it. Don't use the automatic “Source code” download.
+Download **echo-plus-2-bootchain-v0.2.1.zip** from [the release page](https://github.com/davidwatters/echo-plus-2-unlock/releases/tag/v0.2.1) and extract it. Don't use the automatic “Source code” download.
 
 This installs the RAM-map-fixed Kaeru, the paired Koboreru TEE1 loader, and the 2019 preloader when needed. It does not set up the rest of the Echo.
 
@@ -130,6 +130,25 @@ unlock_status: true
 Fastboot often prints replies to stderr; that alone isn't a failure. These checks don't erase anything. Don't run `fastboot flashing unlock` or erase partitions just to test it.
 
 If Windows sees fastboot but the command finds nothing, check Device Manager for a working fastboot/Android Bootloader Interface driver. UsbDk is for BROM; installing it doesn't guarantee the separate fastboot driver is set up.
+
+### Windows: Zadig, only if fastboot isn't detected
+
+Skip this if `fastboot devices` already lists your Echo. Zadig is **not required for the UsbDk BROM setup above**.
+
+1. Download [Zadig from its official site](https://zadig.akeo.ie/) and run it as administrator.
+2. Keep the Echo in **fastboot**, not BROM. Disconnect other unnecessary USB devices.
+3. Open **Options → List All Devices**. Leave **Ignore Hubs or Composite Parents** enabled.
+4. Select the Echo's fastboot interface. To identify it, watch which entry disappears when you unplug the Echo and returns when you reconnect it in fastboot. Match its USB ID to **Device Manager → Properties → Details → Hardware Ids**. Don't guess from the name alone.
+5. Choose **WinUSB** on the right, then click **Install Driver** or **Replace Driver**. Wait for it to finish.
+6. Close Zadig and retry:
+
+```powershell
+C:\platform-tools\fastboot.exe devices
+C:\platform-tools\fastboot.exe getvar unlock_status
+C:\platform-tools\fastboot.exe oem kaeru-version
+```
+
+Don't select MediaTek BROM `0e8d:0003`, a USB hub, a composite parent, or your keyboard/mouse. If you can't identify the fastboot interface confidently, stop. These are generic Windows driver steps, not a fresh hardware test on this release. [Zadig's own guide](https://github.com/pbatard/libwdi/wiki/Zadig) explains driver selection.
 
 ## If something fails
 

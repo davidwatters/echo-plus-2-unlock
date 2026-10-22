@@ -1,8 +1,8 @@
-# Echo Plus 2 unlock — v0.2.0
+# Echo Plus 2 unlock — v0.2.1
 
 This is a bootloader unlock kit for the **Amazon Echo Plus 2nd generation**, codenamed **Lidar**. It gets you to unlocked Kaeru fastboot. It does not install a new operating system, Wi-Fi setup, SSH, audio services, or Zigbee firmware.
 
-Download **echo-plus-2-bootchain-v0.2.0.zip** from [the release page](https://github.com/davidwatters/echo-plus-2-unlock/releases/tag/v0.2.0). Don't use GitHub's automatic “Source code” ZIP; it leaves out the bundled USB transport.
+Download **echo-plus-2-bootchain-v0.2.1.zip** from [the release page](https://github.com/davidwatters/echo-plus-2-unlock/releases/tag/v0.2.1). Don't use GitHub's automatic “Source code” ZIP; it leaves out the bundled USB transport.
 
 ## What are Koboreru and Kaeru?
 
