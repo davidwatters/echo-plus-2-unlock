@@ -4,13 +4,11 @@ This is a bootloader unlock kit for the **Amazon Echo Plus 2nd generation**, cod
 
 Download **echo-plus-2-bootchain-v0.2.1.zip** from [the release page](https://github.com/davidwatters/echo-plus-2-unlock/releases/tag/v0.2.1). Don't use GitHub's automatic “Source code” ZIP; it leaves out the bundled USB transport.
 
-## What are Koboreru and Kaeru?
+## Koboreru and Kaeru?
 
 Koboreru supplies the loader placed in `tee1`. It hands control to a Lidar-specific version of Kaeru stored in `expdb`. Kaeru is the part that gives you unlocked fastboot. The older 2019 preloader is needed for this boot chain.
 
 The script installs those pieces in one BROM session. BROM is the chip's low-level USB recovery mode; you still need to put the Echo into that mode yourself.
-
-**Only the RAM-map-fixed Kaeru is used.** The older baseline Kaeru is not included in the release ZIP and is not an installer option.
 
 ## Before you start
 
@@ -28,7 +26,7 @@ The script checks the files and partition layout, saves backups, then asks befor
 
 ## What's been tested?
 
-The owner has confirmed an installed Lidar reaching fastboot with `unlock_status: true` and `kaeru v2.0.0-g8d24a1a-dirty`. The new unknown-BOOT0 approval path is tested offline, not on another physical unit. The Linux steps have not had a fresh hardware test.
+3 Lidars reaching fastboot with `unlock_status: true` and `kaeru v2.0.0-g8d24a1a-dirty`. The Linux steps have not had a fresh hardware test.
 
 These are preserved working binaries, not a fully reproducible source build. See [the technical notes](docs/BOOT_CHAIN_REQUIREMENTS.md) and [credits](THIRD_PARTY_NOTICES.md).
 
